@@ -2,7 +2,7 @@
 	path = ~/.local/config/git/userinfo
 	path = ~/.local/config/git/sendemail
 [user]
-	signingKey = ~/.ssh/id_ed25519.pub
+	signingKey = ~/.ssh/id_ecdsa.pub
 [gpg]
 	format = ssh
 [init]
