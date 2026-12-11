@@ -5,6 +5,8 @@
 	signingKey = ~/.ssh/id_ecdsa.pub
 [gpg]
 	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = /home/makiftasova/.ssh/allowed_signers
 [init]
 	defaultBranch = master
 [core]
