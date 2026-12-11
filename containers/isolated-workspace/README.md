@@ -20,6 +20,11 @@ to let loose on your system.
   X11 apps must be run as user `makiftasova`, not root
 * There is a helper python script in `sbin/isolated-workspace` which also have
   a very basic GUI interface for running apps in container.
+* When `sbin/isolated-workspace` is run from a terminal, it connects over ssh to
+  a one-off `sshd` started in the container, because terminal UIs redraw late
+  behind `podman exec -it`. It uses a temporary key made for each run, so no key
+  of the host is needed. GUI launches and piped commands use `podman exec`, and
+  `--no-ssh` forces it.
 * Use `applications/isolated-workspace.desktop` if you want to launch
   `isolated-workspace` python script directly from your GUI instead of a
   terminal.
