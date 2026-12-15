@@ -150,6 +150,24 @@ set ls=2
 " use buffer the system clipboard by default.
 set clipboard=unnamedplus
 
+" Over ssh inside tmux, nvim's builtin tmux provider waits only 50ms for the
+" terminal to answer the clipboard query, which is too short through the
+" jumphost chain and pastes stale text. Same as builtin, but wait longer.
+if !empty($TMUX) && system(['tmux', 'show-environment', 'SSH_CONNECTION']) =~# '^SSH_CONNECTION='
+  let g:clipboard = {
+        \ 'name': 'tmux-ssh',
+        \ 'copy': {
+        \   '+': ['tmux', 'load-buffer', '-w', '-'],
+        \   '*': ['tmux', 'load-buffer', '-w', '-'],
+        \ },
+        \ 'paste': {
+        \   '+': ['sh', '-c', 'tmux refresh-client -l && sleep 0.5 && tmux save-buffer -'],
+        \   '*': ['sh', '-c', 'tmux refresh-client -l && sleep 0.5 && tmux save-buffer -'],
+        \ },
+        \ 'cache_enabled': 0,
+        \ }
+endif
+
 "start scrolling at 3rd row
 set scrolloff=3
 
