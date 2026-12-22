@@ -1,0 +1,14 @@
+[Unit]
+Description=OpenCode background service
+After=graphical-session.target
+PartOf=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/zsh -lic 'exec /usr/bin/opencode serve --service'
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=graphical-session.target
