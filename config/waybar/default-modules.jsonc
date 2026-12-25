@@ -20,6 +20,7 @@
 		"interval": 1,
 		"tooltip-format": "<tt><small>{calendar}</small></tt>",
 		"calendar": {
+			"iso8601"       : true,
 			"mode"          : "year",
 			"mode-mon-col"  : 3,
 			"weeks-pos"     : "right",
