@@ -14,4 +14,4 @@ ProtectSystem=full
 PrivateDevices=true
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target

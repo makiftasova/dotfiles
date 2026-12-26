@@ -13,4 +13,4 @@ Restart=on-failure
 KillMode=process
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
